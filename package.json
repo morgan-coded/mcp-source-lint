@@ -1,0 +1,63 @@
+{
+  "name": "mcp-source-lint",
+  "version": "0.1.0",
+  "description": "Local static analyzer for MCP server TypeScript and JavaScript source.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Morgan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/morgan-coded/mcp-source-lint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/morgan-coded/mcp-source-lint/issues"
+  },
+  "homepage": "https://github.com/morgan-coded/mcp-source-lint#readme",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "lint",
+    "linter",
+    "ast",
+    "babel",
+    "static-analysis",
+    "typescript",
+    "stdio",
+    "json-rpc",
+    "code-quality"
+  ],
+  "bin": {
+    "mcp-source-lint": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "node dist/cli.js test/fixtures/broken-server || true",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.29.7",
+    "@babel/traverse": "^7.29.7",
+    "@babel/types": "^7.29.7",
+    "fast-glob": "^3.3.3"
+  },
+  "devDependencies": {
+    "@types/babel__traverse": "^7.28.0",
+    "@types/node": "^22.10.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.8"
+  }
+}
